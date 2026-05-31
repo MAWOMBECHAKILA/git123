@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockHub SMS - ERD Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 1000px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #1a237e;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .legend-line {
+            width: 30px;
+            height: 2px;
+        }
+        .legend-line.one {
+            background: #1976d2;
+        }
+        .legend-line.one::after {
+            content: '|';
+            margin-left: 13px;
+            color: #1976d2;
+            font-weight: bold;
+        }
+        .legend-line.many {
+            background: #1976d2;
+        }
+        .legend-line.many::after {
+            content: '>';
+            margin-left: 13px;
+            color: #1976d2;
+            font-weight: bold;
+        }
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1565c0;
+        }
+        .info strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .legend { flex-direction: column; align-items: flex-start; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stock Management System</h1>
+        <p class="subtitle">Entity Relationship Diagram (ERD) — StockHub Ltd, Kigali City, Rwanda</p>
+
+        <div class="mermaid">
+erDiagram
+    Product ||--o{ StockTransaction : "has"
+    Warehouse ||--o{ StockTransaction : "has"
+
+    Product {
+        string productCode PK "Unique product identifier"
+        string productName "Name of the product"
+        string category "Product category"
+        int quantityInStock "Current stock quantity"
+        decimal unitPrice "Price per unit"
+        string supplierName "Supplier name"
+        date dateReceived "Date product received"
+    }
+
+    Warehouse {
+        string warehouseCode PK "Unique warehouse identifier"
+        string warehouseName "Name of the warehouse"
+        string warehouseLocation "Physical location"
+    }
+
+    StockTransaction {
+        int transactionId PK "Auto-generated ID"
+        date transactionDate "Date of transaction"
+        int quantityMoved "Quantity moved in/out"
+        string transactionType "IN or OUT"
+        string productCode FK "References Product"
+        string warehouseCode FK "References Warehouse"
+    }
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-line one"></span>
+                <span>|| -- One</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-line many"></span>
+                <span>o{ -- Many (Zero or More)</span>
+            </div>
+            <div class="legend-item">
+                <span style="background:#1976d2;color:white;padding:2px 8px;border-radius:4px;font-size:12px;">PK</span>
+                <span>Primary Key</span>
+            </div>
+            <div class="legend-item">
+                <span style="background:#f57c00;color:white;padding:2px 8px;border-radius:4px;font-size:12px;">FK</span>
+                <span>Foreign Key</span>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>Relationships:</strong>
+            &#8226; <b>Product</b> (1) ---&gt; (M) <b>StockTransaction</b>: One product can appear in many transactions.<br>
+            &#8226; <b>Warehouse</b> (1) ---&gt; (M) <b>StockTransaction</b>: One warehouse can have many transactions.<br>
+            &#8226; <b>StockTransaction</b> is the associative entity linking Product and Warehouse with foreign keys.
+        </div>
+    </div>
+</body>
+</html>
